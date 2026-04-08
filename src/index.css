@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 42 52% 54%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 42 52% 54%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 42 52% 54%;
+
+    --radius: 0.5rem;
+
+    --gold: 42 52% 54%;
+    --gold-light: 42 60% 65%;
+    --gold-dark: 42 45% 40%;
+    --surface: 0 0% 8%;
+    --surface-light: 0 0% 12%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+    --shadow-gold: 0 0 20px hsl(42 52% 54% / 0.3);
+    --shadow-gold-lg: 0 0 40px hsl(42 52% 54% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-primary text-primary-foreground font-semibold px-8 py-4 rounded-lg transition-all duration-300;
+    box-shadow: 0 0 0 0 hsl(var(--gold) / 0);
+  }
+  .btn-gold:hover {
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-gold {
+    @apply border-2 border-primary text-primary font-semibold px-8 py-4 rounded-lg transition-all duration-300 bg-transparent;
+  }
+  .btn-outline-gold:hover {
+    @apply bg-primary text-primary-foreground;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .section-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .section-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gold-divider {
+    @apply w-20 h-0.5 bg-primary mx-auto;
+  }
+
+  .card-service {
+    @apply bg-card border border-border rounded-xl p-8 transition-all duration-500;
+  }
+  .card-service:hover {
+    @apply border-primary;
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-8px);
+  }
+
+  .gallery-item {
+    @apply overflow-hidden rounded-xl relative cursor-pointer;
+  }
+  .gallery-item img {
+    @apply w-full h-full object-cover transition-transform duration-700;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.1);
+  }
+  .gallery-item::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-500;
+  }
+  .gallery-item:hover::after {
+    @apply opacity-100;
+  }
+}
